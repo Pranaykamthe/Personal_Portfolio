@@ -4,28 +4,36 @@
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2.75rem;
   }
 
-  .hero-card {
+  .hero-visual {
     max-width: 520px;
   }
 
-  .about-bento,
-  .bg-grid-2,
-  .contact-bento {
+  .float-badge-top {
+    right: 6px;
+  }
+
+  .float-badge-bottom {
+    left: 6px;
+  }
+
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-grid,
+  .exp-layout,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
-  .skills-bento {
-    grid-template-columns: 1fr 1fr;
+  .bento-bio {
+    grid-row: auto;
   }
 
-  .skill-card.span-2,
-  .skill-card.span-3 {
-    grid-column: span 2;
-  }
-
+  .skills-grid,
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -35,21 +43,9 @@
    2. Tablet Portrait / Mobile (<= 768px)
    ========================================= */
 @media (max-width: 768px) {
-  .section {
-    padding: 4rem 0;
-  }
-
-  .hero {
-    min-height: auto;
-    padding: 2.5rem 0 3.5rem;
-  }
-
-  .site-header {
-    padding: 0.65rem 0;
-  }
-
-  .navbar {
-    position: relative;
+  :root {
+    --header-height: 68px;
+    --section-padding: 4rem 0;
   }
 
   .menu-toggle {
@@ -59,18 +55,18 @@
   .nav-links {
     display: none;
     position: absolute;
-    top: calc(100% + 0.65rem);
-    left: 0;
-    right: 0;
+    top: calc(100% + 10px);
+    left: 1.25rem;
+    right: 1.25rem;
     flex-direction: column;
     align-items: stretch;
-    gap: 0.2rem;
-    padding: 0.75rem;
+    gap: 0.25rem;
+    padding: 0.65rem;
     border-radius: var(--radius-md);
     background: var(--surface-solid);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-color);
     box-shadow: var(--shadow-lg);
-    z-index: 110;
+    z-index: 101;
   }
 
   .nav-links.open {
@@ -78,24 +74,27 @@
   }
 
   .nav-links a {
-    display: block;
-    padding: 0.7rem 0.9rem;
     border-radius: var(--radius-sm);
+    padding: 0.72rem 0.9rem;
   }
 
-  .skills-bento,
-  .projects-grid,
-  .form-row {
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .skills-grid,
+  .projects-grid {
     grid-template-columns: 1fr;
   }
 
-  .skill-card.span-2,
-  .skill-card.span-3 {
-    grid-column: span 1;
+  .projects-top-bar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .stats-bento {
-    grid-template-columns: repeat(2, 1fr);
+  .form-row-two {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .footer-content {
@@ -105,12 +104,11 @@
 
   .footer-links {
     justify-content: center;
-    flex-wrap: wrap;
   }
 }
 
 /* =========================================
-   3. Small Phones (<= 480px)
+   3. Compact Phones (<= 480px)
    ========================================= */
 @media (max-width: 480px) {
   .container {
@@ -125,37 +123,40 @@
     width: 100%;
   }
 
-  .hero-card,
-  .about-story,
-  .timeline-card,
-  .certs-card,
-  .contact-info,
-  .contact-form,
-  .skill-card {
-    padding: 1.35rem;
-  }
-
-  .hero-card-top {
+  .profile-deck-top {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .filter-bar {
-    width: 100%;
-    border-radius: var(--radius-md);
+  .float-badge {
+    display: none;
   }
 
-  .filter-btn {
-    flex: 1 1 auto;
-    text-align: center;
+  .stats-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
   }
 
-  .stats-bento {
+  .stat-item {
+    padding: 1rem 0.75rem;
+  }
+
+  .social-cards {
     grid-template-columns: 1fr;
   }
 
-  .project-link-btn.secondary-action {
-    margin-left: 0;
+  .bento-card,
+  .timeline-card,
+  .certs-panel,
+  .skill-group,
+  .contact-info,
+  .contact-form,
+  .modal-body {
+    padding: 1.35rem;
+  }
+
+  .project-actions {
+    flex-wrap: wrap;
   }
 }
 
@@ -167,21 +168,16 @@
     scroll-behavior: auto;
   }
 
-  .bg-orb,
-  .status-dot,
-  .typed-cursor {
-    animation: none;
-  }
-
   .reveal {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

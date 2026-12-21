@@ -1,55 +1,59 @@
 /* =========================================
    Portfolio Projects Data
-   Categories: "ai-fullstack" | "ml-web" | "frontend"
-   Leave liveUrl or repoUrl as "" to hide that link.
+   Add, edit, or reorder projects here.
+   Leave liveUrl, repoUrl, or image as "" to use graceful fallbacks.
+   category values: "fullstack" | "ml" | "frontend"
    ========================================= */
 const projects = [
   {
     title: "CareerAI — Resume & Job Matching",
-    category: "ai-fullstack",
-    categoryLabel: "Full-Stack & AI",
+    category: "fullstack",
+    categoryLabel: "Full-Stack / AI",
     description:
-      "Full-stack resume analysis and job matching web app with ATS scoring, skill gap insights, and AI-assisted mock interviews.",
+      "Resume analysis and job matching platform with ATS scoring, missing-skill detection, JWT dashboards, and a timed mock interview workflow.",
     highlights: [
-      "PDF/DOCX resume uploads parsed for ATS scoring, job matching, and missing-skill feedback.",
-      "JWT authentication with separate Candidate and Admin views plus a 6-stage application tracking board.",
-      "Timed mock interview workflow powered by Groq API with a built-in backup scorer."
+      "Upload PDF/DOCX resumes to calculate ATS scores, match relevant jobs, and surface missing skills.",
+      "Implemented JWT authentication with separate Candidate and Admin views plus a 6-stage application tracking board.",
+      "Integrated a timed mock interview flow powered by Groq API with a built-in backup scorer."
     ],
-    tech: ["React.js", "Python", "Django REST", "SQLite", "Groq API"],
+    tech: ["React.js", "Python", "Django REST", "SQLite", "Groq API", "JWT"],
     image: "assets/images/project-1.png",
-    liveUrl: "",
-    repoUrl: "https://github.com/Pranaykamthe/CareerAI" // Verify exact repo URL casing
+    placeholderTag: "CareerAI",
+    liveUrl: "", // Paste deployed URL if hosted
+    repoUrl: "https://github.com/Pranaykamthe/CareerAI"
   },
   {
-    title: "Agriculture Portal",
-    category: "ml-web",
+    title: "Agriculture Portal (Farmer's Assistance)",
+    category: "ml",
     categoryLabel: "ML & Web",
     description:
-      "Role-based farmer assistance portal with dataset-driven crop, yield, and rainfall predictions, live weather/news APIs, and payments.",
+      "Role-based portal for farmers, customers, and admins combining crop/yield/rainfall prediction, live weather & news APIs, and Stripe payments.",
     highlights: [
-      "Three role-based portals for Farmers, Customers, and Admins backed by MySQL.",
-      "ML prediction and recommendation modules covering crops, yield, rainfall, and fertilizers.",
-      "Integrated live Weather Forecast & News APIs alongside Stripe payment support."
+      "Built three role-based portals (Farmer, Customer, Admin) backed by MySQL.",
+      "Added dataset-driven crop, yield, and rainfall prediction plus crop and fertilizer recommendation modules (Decision Tree & Random Forest).",
+      "Integrated Weather Forecast API, News API, and Stripe payment processing."
     ],
-    tech: ["PHP", "Python", "MySQL", "JavaScript", "Machine Learning", "Stripe API"],
+    tech: ["PHP", "Python", "MySQL", "JavaScript", "ML", "Stripe API"],
     image: "assets/images/project-2.png",
-    liveUrl: "",
-    repoUrl: "" // Paste your Agriculture Portal GitHub repo URL here
+    placeholderTag: "Agri Portal",
+    liveUrl: "", // Local PHP project — intentionally blank
+    repoUrl: "" // Paste exact GitHub repo URL when ready
   },
   {
-    title: "Personal Portfolio Website",
+    title: "Personal Developer Portfolio",
     category: "frontend",
     categoryLabel: "Frontend",
     description:
-      "Responsive bento-grid developer portfolio featuring glassmorphism, spotlight cards, filterable projects, dark/light persistence, and zero build steps.",
+      "Responsive single-page portfolio built with zero frameworks—featuring glassmorphism, spotlight cards, category filtering, modals, and theme persistence.",
     highlights: [
-      "Vanilla HTML5, CSS3, and ES6+ architecture cleanly separated into data, UI, and responsive styles.",
-      "Interactive project filtering, detail modal, scroll-spy navigation, and click-to-copy email toast.",
-      "Accessible dark/light theme persistence and automatic fallbacks for missing media assets."
+      "Data-driven card rendering from js/projects-data.js so adding projects requires zero HTML edits.",
+      "Dark/light theme toggle persisted in localStorage with keyboard-accessible mobile nav and details modal.",
+      "Built with semantic HTML5, modern CSS custom properties, Grid/Flexbox, and IntersectionObserver reveals."
     ],
     tech: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-    image: "", // Uses a sleek generated gradient card until you add assets/images/project-3.png
+    image: "", // Renders styled code banner automatically until you add project-3.png
+    placeholderTag: "<Portfolio />",
     liveUrl: "",
-    repoUrl: "https://github.com/Pranaykamthe"
+    repoUrl: "" // Paste your Personal_Portfolio GitHub URL once deployed
   }
 ];
