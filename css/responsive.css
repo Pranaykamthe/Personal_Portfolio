@@ -1,35 +1,57 @@
 /* =========================================
-   1. Tablet / Small Desktop (max-width: 992px)
+   1. Small Desktop / Tablet Landscape (<= 1024px)
    ========================================= */
-@media (max-width: 992px) {
-  :root {
-    --section-padding: 4rem 0;
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 
-  .hero {
-    min-height: auto;
-    padding: 4.5rem 0 3.5rem;
+  .hero-card {
+    max-width: 520px;
   }
 
-  .about-grid {
-    grid-template-columns: 220px 1fr;
-    gap: 2rem;
+  .about-bento,
+  .bg-grid-2,
+  .contact-bento {
+    grid-template-columns: 1fr;
   }
 
-  .contact-grid {
-    gap: 2rem;
+  .skills-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skill-card.span-2,
+  .skill-card.span-3 {
+    grid-column: span 2;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 /* =========================================
-   2. Mobile / Large Phone (max-width: 768px)
+   2. Tablet Portrait / Mobile (<= 768px)
    ========================================= */
 @media (max-width: 768px) {
-  :root {
-    --section-padding: 3.25rem 0;
+  .section {
+    padding: 4rem 0;
   }
 
-  /* Show hamburger button and turn nav links into a dropdown */
+  .hero {
+    min-height: auto;
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .site-header {
+    padding: 0.65rem 0;
+  }
+
+  .navbar {
+    position: relative;
+  }
+
   .menu-toggle {
     display: inline-flex;
   }
@@ -37,139 +59,103 @@
   .nav-links {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 0.65rem);
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
-    padding: 0.5rem 1.25rem 1rem;
-    background-color: var(--surface-color);
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
-    z-index: 99;
+    gap: 0.2rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    z-index: 110;
   }
 
-  /* Toggled by JavaScript in Phase 5 */
   .nav-links.open {
     display: flex;
   }
 
-  .nav-links li a {
+  .nav-links a {
     display: block;
-    padding: 0.75rem 0.5rem;
-    border-bottom: 1px solid var(--border-color);
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
   }
 
-  .nav-links li:last-child a {
-    border-bottom: none;
-  }
-
-  .icon-btn,
-  .menu-toggle {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  /* Hero */
-  .hero {
-    padding: 3.5rem 0 2.75rem;
-  }
-
-  /* Stack multi-column grids vertically */
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .about-image {
-    max-width: 240px;
-    margin-inline: auto;
-  }
-
-  .skills-grid,
+  .skills-bento,
   .projects-grid,
-  .contact-grid {
+  .form-row {
     grid-template-columns: 1fr;
   }
 
-  .skills-grid {
-    gap: 1.25rem;
+  .skill-card.span-2,
+  .skill-card.span-3 {
+    grid-column: span 1;
   }
 
-  .projects-grid {
-    gap: 1.5rem;
+  .stats-bento {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .contact-grid {
-    gap: 2rem;
-  }
-
-  .contact-form {
-    padding: 1.5rem;
-  }
-
-  /* Footer */
   .footer-content {
     flex-direction: column;
     text-align: center;
-    gap: 0.75rem;
   }
 
   .footer-links {
     justify-content: center;
     flex-wrap: wrap;
-    gap: 1rem;
   }
 }
 
 /* =========================================
-   3. Small Phones (max-width: 480px)
+   3. Small Phones (<= 480px)
    ========================================= */
 @media (max-width: 480px) {
-  :root {
-    --header-height: 64px;
-    --section-padding: 2.75rem 0;
-  }
-
   .container {
     width: min(100% - 1.5rem, var(--container-width));
-  }
-
-  .navbar {
-    gap: 1rem;
-  }
-
-  .logo {
-    font-size: 1.05rem;
-  }
-
-  .nav-links {
-    padding: 0.5rem 0.75rem 1rem;
-  }
-
-  .hero-summary {
-    font-size: 1rem;
   }
 
   .hero-cta {
     flex-direction: column;
   }
 
-  .hero-cta .btn,
-  .contact-form .btn {
+  .hero-cta .btn {
     width: 100%;
   }
 
-  .skill-group,
-  .project-card-body,
-  .contact-form {
-    padding: 1.25rem;
+  .hero-card,
+  .about-story,
+  .timeline-card,
+  .certs-card,
+  .contact-info,
+  .contact-form,
+  .skill-card {
+    padding: 1.35rem;
   }
 
-  .project-links {
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
+  .hero-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-bar {
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .stats-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .project-link-btn.secondary-action {
+    margin-left: 0;
   }
 }
 
@@ -181,14 +167,21 @@
     scroll-behavior: auto;
   }
 
+  .bg-orb,
+  .status-dot,
+  .typed-cursor {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-  }
-
-  .btn:hover,
-  .project-card:hover {
-    transform: none;
   }
 }

@@ -1,27 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Personal portfolio of Your Name, featuring web development projects, skills, and contact details."
+    content="Portfolio of Pranay Kamthe — MCA Data Science graduate, Full-Stack Web Developer, and AWS-certified builder based in Pune, India."
   />
-  <title>Your Name | Portfolio</title>
+  <title>Pranay Kamthe | Developer Portfolio</title>
 
   <link rel="icon" href="assets/icons/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
-  <!-- Header & Navigation -->
-  <header class="site-header">
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Floating Glass Header -->
+  <header class="site-header" id="site-header">
     <nav class="navbar container" aria-label="Main navigation">
-      <a href="#hero" class="logo">Your Name</a>
+      <a href="#hero" class="logo">
+        <span class="logo-mark">PK</span><span class="logo-dot">.</span>
+      </a>
 
       <ul class="nav-links" id="nav-menu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -31,11 +49,20 @@
           type="button"
           id="theme-toggle"
           class="icon-btn"
-          aria-label="Toggle dark mode"
-          aria-pressed="false"
+          aria-label="Switch to light mode"
+          aria-pressed="true"
         >
-          🌙
+          <!-- Sun (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon (shown in light mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
+
         <button
           type="button"
           id="menu-toggle"
@@ -44,7 +71,15 @@
           aria-expanded="false"
           aria-controls="nav-menu"
         >
-          ☰
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
     </nav>
@@ -53,119 +88,398 @@
   <main>
     <!-- Hero Section -->
     <section id="hero" class="hero container">
-      <p class="hero-greeting">Hi, I'm</p>
-      <h1 class="hero-name">Your Name</h1>
-      <p class="hero-role">Frontend Developer</p>
-      <p class="hero-summary">
-        I build clean, responsive, and accessible web applications using HTML, CSS, and JavaScript.
-      </p>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to opportunities &middot; Pune, India
+          </div>
 
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="assets/docs/resume.pdf" class="btn btn-secondary" download>Download Resume</a>
+          <h1 class="hero-name">
+            Pranay <span class="gradient-text">Kamthe</span>
+          </h1>
+
+          <p class="hero-role">
+            <span class="mono-prefix">&gt;</span>
+            <span id="typed-role">Full-Stack Web Developer</span><span class="typed-cursor" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero-summary">
+            MCA graduate in Data Science building reliable web apps, AI-assisted workflows, and
+            data-driven portals with React, Python, Django REST, SQL, and AWS.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="assets/docs/resume.pdf" class="btn btn-secondary" download>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Resume
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/Pranaykamthe" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/pranaykamthe/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-.98 1.83-2.01 3.77-2.01 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.55c0-1.32-.02-3.03-1.85-3.03-1.85 0-2.13 1.44-2.13 2.93V21h-4V9Z"/>
+              </svg>
+            </a>
+            <a href="mailto:pranaykamthe512@gmail.com" aria-label="Send email">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Glass Profile & Terminal Snapshot Card -->
+        <aside class="hero-card spotlight-card" aria-label="Profile snapshot">
+          <div class="hero-card-top">
+            <div class="avatar-ring">
+              <div class="avatar-wrap">
+                <img
+                  src="assets/images/avatar.jpg"
+                  alt="Portrait of Pranay Kamthe"
+                  class="avatar-img"
+                />
+                <span class="avatar-fallback" aria-hidden="true">PK</span>
+              </div>
+            </div>
+            <div class="hero-card-meta">
+              <h2>Pranay Kamthe</h2>
+              <p>MCA Data Science &middot; '25</p>
+              <div class="mini-chips">
+                <span>AWS Certified</span>
+                <span>Azure AZ-900</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-window" aria-label="Developer summary JSON">
+            <div class="code-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="code-file">profile.json</span>
+            </div>
+            <pre><code><span class="c-brace">{</span>
+  <span class="c-key">"role"</span>: <span class="c-str">"Full-Stack &amp; Data"</span>,
+  <span class="c-key">"stack"</span>: [<span class="c-str">"React"</span>, <span class="c-str">"Django"</span>, <span class="c-str">"Python"</span>, <span class="c-str">"SQL"</span>],
+  <span class="c-key">"cloud"</span>: <span class="c-str">"AWS &amp; Azure"</span>,
+  <span class="c-key">"cgpa"</span>: <span class="c-num">8.19</span>,
+  <span class="c-key">"location"</span>: <span class="c-str">"Pune, India"</span>
+<span class="c-brace">}</span></code></pre>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about section container">
-      <h2 class="section-title">About Me</h2>
-      <div class="about-grid">
-        <div class="about-image">
-          <img src="assets/images/avatar.jpg" alt="Portrait of Your Name" />
+    <!-- About Section (Bento Grid) -->
+    <section id="about" class="section container reveal">
+      <div class="section-header">
+        <span class="section-tag">01 / About</span>
+        <h2 class="section-title">Turning ideas into clean, reliable software</h2>
+      </div>
+
+      <div class="about-bento">
+        <div class="bento-card spotlight-card about-story">
+          <p>
+            I'm an <strong>MCA graduate in Data Science</strong> from MIT-ADT University, Pune, with
+            hands-on experience across full-stack web development, Python data validation, API
+            integration, and cloud fundamentals.
+          </p>
+          <p>
+            I enjoy building practical tools end-to-end—from ATS resume matching with React and
+            Django REST to ML-assisted web portals and clear technical documentation. Currently
+            focused on entry-level software, full-stack, data, or technical support roles where I
+            can ship dependable work and keep learning fast.
+          </p>
+
+          <div class="lang-row">
+            <span class="lang-label">Languages:</span>
+            <span class="pill">English (B2)</span>
+            <span class="pill">Hindi (C1)</span>
+            <span class="pill">Marathi (C1)</span>
+          </div>
         </div>
-        <div class="about-content">
-          <p>
-            Write a short paragraph introducing yourself, your background, and what drew you to software or web development.
-          </p>
-          <p>
-            Add a second sentence about what you are currently learning, building, or looking for next.
-          </p>
+
+        <div class="stats-bento">
+          <div class="bento-card spotlight-card stat-card">
+            <span class="stat-value gradient-text">8.19</span>
+            <span class="stat-label">MCA CGPA / 10</span>
+          </div>
+          <div class="bento-card spotlight-card stat-card">
+            <span class="stat-value gradient-text">2+</span>
+            <span class="stat-label">Cloud Certifications</span>
+          </div>
+          <div class="bento-card spotlight-card stat-card">
+            <span class="stat-value gradient-text">3</span>
+            <span class="stat-label">Featured Projects</span>
+          </div>
+          <div class="bento-card spotlight-card stat-card">
+            <span class="stat-value gradient-text">2024</span>
+            <span class="stat-label">AI &amp; DS Internship</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="skills section container">
-      <h2 class="section-title">Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <ul class="skill-list">
+    <section id="skills" class="section container reveal">
+      <div class="section-header">
+        <span class="section-tag">02 / Stack</span>
+        <h2 class="section-title">Tools &amp; technologies I work with</h2>
+      </div>
+
+      <div class="skills-bento">
+        <div class="bento-card spotlight-card skill-card span-2">
+          <div class="skill-card-head">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <h3>Engineering &amp; Web</h3>
+          </div>
+          <p class="skill-desc">Full-stack frontend and backend development with clean, responsive UI.</p>
+          <ul class="tech-pills">
+            <li>Python</li>
+            <li>JavaScript (ES6+)</li>
+            <li>React.js</li>
+            <li>Django REST</li>
+            <li>PHP</li>
             <li>HTML5</li>
             <li>CSS3</li>
-            <li>JavaScript (ES6+)</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>Frameworks &amp; Libraries</h3>
-          <ul class="skill-list">
-            <li>Add Framework 1</li>
-            <li>Add Framework 2</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>Tools &amp; Workflow</h3>
-          <ul class="skill-list">
-            <li>Git &amp; GitHub</li>
-            <li>VS Code</li>
             <li>Responsive Design</li>
+          </ul>
+        </div>
+
+        <div class="bento-card spotlight-card skill-card">
+          <div class="skill-card-head">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </span>
+            <h3>Data &amp; AI</h3>
+          </div>
+          <p class="skill-desc">Relational storage, ML pipelines, and LLM prototyping.</p>
+          <ul class="tech-pills">
+            <li>SQL</li>
+            <li>MySQL</li>
+            <li>SQLite</li>
+            <li>Machine Learning</li>
+            <li>Data Validation</li>
+            <li>LLaMA Prototyping</li>
+          </ul>
+        </div>
+
+        <div class="bento-card spotlight-card skill-card span-3">
+          <div class="skill-card-head">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+            </span>
+            <h3>Cloud, APIs &amp; Workflow</h3>
+          </div>
+          <p class="skill-desc">Third-party integrations, cloud fundamentals, version control, and issue tracking.</p>
+          <ul class="tech-pills">
+            <li>AWS</li>
+            <li>Microsoft Azure</li>
+            <li>RESTful APIs</li>
+            <li>Groq API</li>
+            <li>Stripe Payment API</li>
+            <li>Weather &amp; News APIs</li>
+            <li>Git &amp; GitHub</li>
+            <li>Jira</li>
+            <li>Microsoft 365 &amp; Excel</li>
+            <li>VS Code</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section (Populated dynamically in Phase 5) -->
-    <section id="projects" class="projects section container">
-      <h2 class="section-title">Projects</h2>
-      <p class="section-subtitle">
-        Selected work and experiments. Project cards will be rendered here in Phase 5.
-      </p>
+    <!-- Experience, Education & Certifications -->
+    <section id="experience" class="section container reveal">
+      <div class="section-header">
+        <span class="section-tag">03 / Background</span>
+        <h2 class="section-title">Experience, education &amp; certifications</h2>
+      </div>
+
+      <div class="bg-grid-2">
+        <!-- Timeline -->
+        <div class="bento-card spotlight-card timeline-card">
+          <h3 class="sub-heading">Journey</h3>
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="timeline-date">Jun 2024 &ndash; Aug 2024</span>
+              <h4>AI &amp; Data Science Intern</h4>
+              <p class="timeline-org">Coding Jr &middot; Remote</p>
+              <ul class="timeline-points">
+                <li>Built a chatbot prototype using Meta's LLaMA model, documenting test cases and fixes to improve usability.</li>
+                <li>Cleaned, checked, and validated datasets in Python to maintain accurate project records.</li>
+                <li>Collaborated remotely with teammates to integrate features and ship milestones on schedule.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="timeline-date">Aug 2023 &ndash; Jun 2025</span>
+              <h4>MCA in Data Science</h4>
+              <p class="timeline-org">MIT-ADT University, Pune &middot; CGPA 8.19 / 10</p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="timeline-date">Aug 2020 &ndash; Jun 2023</span>
+              <h4>Bachelor of Computer Applications (BCA)</h4>
+              <p class="timeline-org">G.H. Raisoni Institute of Engineering &amp; Technology, Nagpur &middot; CGPA 6.93 / 10</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="bento-card spotlight-card certs-card">
+          <h3 class="sub-heading">Selected Certifications</h3>
+          <ul class="cert-list">
+            <li class="cert-item">
+              <span class="cert-badge cloud">AWS</span>
+              <div>
+                <strong>AWS Certified Cloud Practitioner</strong>
+                <span>Amazon Web Services &middot; May 2024</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-badge azure">AZ</span>
+              <div>
+                <strong>Microsoft Certified: Azure Fundamentals</strong>
+                <span>Microsoft &middot; May 2022</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-badge">JR</span>
+              <div>
+                <strong>Agile with Atlassian Jira</strong>
+                <span>Coursera &middot; Aug 2025</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-badge">ML</span>
+              <div>
+                <strong>Machine Learning for All</strong>
+                <span>University of London (Coursera) &middot; May 2025</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-badge">DB</span>
+              <div>
+                <strong>Introduction to NoSQL Databases</strong>
+                <span>IBM (Coursera) &middot; May 2025</span>
+              </div>
+            </li>
+            <li class="cert-item">
+              <span class="cert-badge">NET</span>
+              <div>
+                <strong>The Bits and Bytes of Computer Networking</strong>
+                <span>Google (Coursera) &middot; Dec 2023</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container reveal">
+      <div class="section-header-row">
+        <div class="section-header">
+          <span class="section-tag">04 / Work</span>
+          <h2 class="section-title">Featured projects</h2>
+          <p class="section-subtitle">
+            Click any card's details button to inspect key highlights, architecture, and links.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="ai-fullstack">Full-Stack &amp; AI</button>
+          <button type="button" class="filter-btn" data-filter="ml-web">ML &amp; Web</button>
+          <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+        </div>
+      </div>
+
       <div id="projects-grid" class="projects-grid"></div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section container">
-      <h2 class="section-title">Contact</h2>
-      <div class="contact-grid">
-        <div class="contact-info">
-          <p>Have a question or want to work together? Reach out via email or connect below.</p>
-          <p>
-            <strong>Email:</strong>
-            <a href="mailto:your.email@example.com">your.email@example.com</a>
-          </p>
-          <ul class="social-links">
-            <li>
-              <a
-                href="https://github.com/yourusername"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.linkedin.com/in/yourprofile/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </a>
-            </li>
-          </ul>
-        </div>
+    <section id="contact" class="section container reveal">
+      <div class="section-header">
+        <span class="section-tag">05 / Contact</span>
+        <h2 class="section-title">Let's build something together</h2>
+      </div>
 
-        <form id="contact-form" class="contact-form" novalidate>
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
+      <div class="contact-bento">
+        <div class="bento-card spotlight-card contact-info">
+          <h3>Get in touch</h3>
+          <p>
+            Looking for a motivated graduate developer, data enthusiast, or technical problem
+            solver? Drop a message or copy my email directly.
+          </p>
+
+          <button type="button" id="copy-email-btn" class="email-copy-card" aria-label="Copy email address">
+            <div>
+              <span class="email-label">Email</span>
+              <span class="email-address">pranaykamthe512@gmail.com</span>
+            </div>
+            <span class="copy-pill">Copy</span>
+          </button>
+
+          <div class="contact-meta">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Pune, Maharashtra, India
+            </span>
           </div>
 
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          <div class="social-links">
+            <a href="https://github.com/Pranaykamthe" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            <a href="https://www.linkedin.com/in/pranaykamthe/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="bento-card spotlight-card contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
           </div>
 
           <div class="form-group">
@@ -174,22 +488,53 @@
               id="message"
               name="message"
               rows="5"
-              placeholder="Write your message..."
+              placeholder="Tell me about the role, project, or question..."
               required
             ></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary">Send Message</button>
+          <button type="submit" class="btn btn-primary btn-full">
+            Send Message
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="modal-media" class="modal-media"></div>
+      <div class="modal-body">
+        <span id="modal-category" class="section-tag"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+        <ul id="modal-tech" class="tech-pills"></ul>
+        <div id="modal-links" class="project-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-content">
-      <p>&copy; <span id="current-year">2026</span> Your Name. All rights reserved.</p>
+      <p>&copy; <span id="current-year">2026</span> Pranay Kamthe &middot; Built with HTML, CSS &amp; JS.</p>
       <ul class="footer-links">
         <li><a href="#hero">Top</a></li>
         <li><a href="#about">About</a></li>
