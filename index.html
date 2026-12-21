@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Personal portfolio of Your Name, featuring web development projects, skills, and contact details."
+  />
+  <title>Your Name | Portfolio</title>
+
+  <link rel="icon" href="assets/icons/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="#hero" class="logo">Your Name</a>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          ☰
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero container">
+      <p class="hero-greeting">Hi, I'm</p>
+      <h1 class="hero-name">Your Name</h1>
+      <p class="hero-role">Frontend Developer</p>
+      <p class="hero-summary">
+        I build clean, responsive, and accessible web applications using HTML, CSS, and JavaScript.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="assets/docs/resume.pdf" class="btn btn-secondary" download>Download Resume</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="assets/images/avatar.jpg" alt="Portrait of Your Name" />
+        </div>
+        <div class="about-content">
+          <p>
+            Write a short paragraph introducing yourself, your background, and what drew you to software or web development.
+          </p>
+          <p>
+            Add a second sentence about what you are currently learning, building, or looking for next.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="skill-list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript (ES6+)</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Frameworks &amp; Libraries</h3>
+          <ul class="skill-list">
+            <li>Add Framework 1</li>
+            <li>Add Framework 2</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; Workflow</h3>
+          <ul class="skill-list">
+            <li>Git &amp; GitHub</li>
+            <li>VS Code</li>
+            <li>Responsive Design</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section (Populated dynamically in Phase 5) -->
+    <section id="projects" class="projects section container">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">
+        Selected work and experiments. Project cards will be rendered here in Phase 5.
+      </p>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section container">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Have a question or want to work together? Reach out via email or connect below.</p>
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:your.email@example.com">your.email@example.com</a>
+          </p>
+          <ul class="social-links">
+            <li>
+              <a
+                href="https://github.com/yourusername"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/yourprofile/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Write your message..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; <span id="current-year">2026</span> Your Name. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#hero">Top</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Load data first, then main logic -->
+  <script src="js/projects-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
