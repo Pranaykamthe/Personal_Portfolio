@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeaderAndProgress();
   initMobileMenu();
   initRoleRotator();
-  initAvatarFallback();
   initSpotlightCards();
   initScrollReveal();
   initProjectFilters();
@@ -15,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================================
-   1. Helpers & Safe URL Validation
+1. Helpers & Safe URL Validation
    ========================================= */
 function isValidHttpUrl(url) {
   if (typeof url !== "string") return false;
@@ -47,7 +46,7 @@ function createExternalLink(label, url) {
 }
 
 /* =========================================
-   2. Theme Toggle (Dark Default + localStorage)
+2. Theme Toggle (Dark Default + localStorage)
    ========================================= */
 function initThemeToggle() {
   const toggleBtn = document.getElementById("theme-toggle");
@@ -85,7 +84,7 @@ function initThemeToggle() {
 }
 
 /* =========================================
-   3. Header Scroll Shadow, Progress Bar & Scroll-Spy
+3. Header Scroll Shadow, Progress Bar & Scroll-Spy
    ========================================= */
 function initHeaderAndProgress() {
   const header = document.getElementById("site-header");
@@ -125,7 +124,7 @@ function initHeaderAndProgress() {
 }
 
 /* =========================================
-   4. Mobile Navigation Menu
+4. Mobile Navigation Menu
    ========================================= */
 function initMobileMenu() {
   const toggle = document.getElementById("menu-toggle");
@@ -171,7 +170,7 @@ function initMobileMenu() {
 }
 
 /* =========================================
-   5. Hero Role Typewriter
+5. Hero Role Typewriter
    ========================================= */
 function initRoleRotator() {
   const target = document.getElementById("typed-role");
@@ -223,23 +222,7 @@ function initRoleRotator() {
 }
 
 /* =========================================
-   6. Avatar Fallback
-   ========================================= */
-function initAvatarFallback() {
-  const img = document.getElementById("avatar-img");
-  if (!img) return;
-  const ring = img.closest(".avatar-ring");
-
-  const showFallback = () => ring?.classList.add("img-error");
-
-  img.addEventListener("error", showFallback);
-  if (img.complete && img.naturalWidth === 0) {
-    showFallback();
-  }
-}
-
-/* =========================================
-   7. Spotlight Mouse Glow on Cards
+6. Spotlight Mouse Glow on Cards
    ========================================= */
 function initSpotlightCards() {
   document.addEventListener(
@@ -256,7 +239,7 @@ function initSpotlightCards() {
 }
 
 /* =========================================
-   8. Scroll Reveal Animations
+7. Scroll Reveal Animations
    ========================================= */
 function initScrollReveal() {
   const items = document.querySelectorAll(".reveal");
@@ -283,7 +266,7 @@ function initScrollReveal() {
 }
 
 /* =========================================
-   9. Dynamic Project Cards & Filtering
+8. Dynamic Project Cards & Filtering
    ========================================= */
 function initProjectFilters() {
   const filterBar = document.getElementById("project-filters");
@@ -340,11 +323,15 @@ function renderProjects(filter = "all") {
       img.loading = "lazy";
       img.addEventListener("error", () => {
         media.innerHTML = "";
-        media.appendChild(createPlaceholderMedia(project.placeholderTag || project.title, techSummary));
+        media.appendChild(
+          createPlaceholderMedia(project.placeholderTag || project.title, techSummary)
+        );
       });
       media.appendChild(img);
     } else {
-      media.appendChild(createPlaceholderMedia(project.placeholderTag || project.title, techSummary));
+      media.appendChild(
+        createPlaceholderMedia(project.placeholderTag || project.title, techSummary)
+      );
     }
     card.appendChild(media);
 
@@ -412,7 +399,7 @@ function renderProjects(filter = "all") {
 }
 
 /* =========================================
-   10. Project Details Modal
+9. Project Details Modal
    ========================================= */
 let lastFocusedElement = null;
 
@@ -462,11 +449,15 @@ function openProjectModal(project) {
     img.alt = `${project.title} preview`;
     img.addEventListener("error", () => {
       media.innerHTML = "";
-      media.appendChild(createPlaceholderMedia(project.placeholderTag || project.title, techSummary));
+      media.appendChild(
+        createPlaceholderMedia(project.placeholderTag || project.title, techSummary)
+      );
     });
     media.appendChild(img);
   } else {
-    media.appendChild(createPlaceholderMedia(project.placeholderTag || project.title, techSummary));
+    media.appendChild(
+      createPlaceholderMedia(project.placeholderTag || project.title, techSummary)
+    );
   }
 
   cat.textContent = project.categoryLabel || "Project";
@@ -508,7 +499,7 @@ function openProjectModal(project) {
 }
 
 /* =========================================
-   11. Copy Email & Toast Notification
+10. Copy Email & Toast Notification
    ========================================= */
 let toastTimer = null;
 
@@ -546,7 +537,7 @@ function initCopyEmail() {
 }
 
 /* =========================================
-   12. Contact Form Validation & Submission
+11. Contact Form Validation & Submission
    ========================================= */
 function initContactForm() {
   const form = document.getElementById("contact-form");
@@ -636,7 +627,7 @@ function initContactForm() {
 }
 
 /* =========================================
-   13. Footer Year
+12. Footer Year
    ========================================= */
 function updateFooterYear() {
   const yearEl = document.getElementById("current-year");

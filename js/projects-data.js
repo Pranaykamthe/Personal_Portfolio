@@ -53,7 +53,7 @@ const projects = [
     tech: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
     image: "", // Renders styled code banner automatically until you add project-3.png
     placeholderTag: "<Portfolio />",
-    liveUrl: "",
-    repoUrl: "" // Paste your Personal_Portfolio GitHub URL once deployed
+    liveUrl: "https://personalportfolio-pi-jade.vercel.app",
+    repoUrl: "https://github.com/Pranaykamthe/Personal_Portfolio"
   }
 ];
